@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="sr-Latn-ME">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f5fbf">
+<meta name="robots" content="noindex">
+<title>Market Pro Klub</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="ikona.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="ikona.svg">
+<style>
+  :root { --plava: #1f5fbf; --zelena: #11804a; --tekst: #1d2433; --siva: #6b7280; --pozadina: #f3f5f9; }
+  * { box-sizing: border-box }
+  body { margin: 0; font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; background: var(--pozadina); color: var(--tekst); -webkit-text-size-adjust: 100% }
+  header { background: var(--plava); color: #fff; padding: 18px 18px 54px; padding-top: max(18px, env(safe-area-inset-top)) }
+  header .logo { display: flex; align-items: baseline; gap: 8px; font-size: 20px; font-weight: 800; letter-spacing: .5px }
+  header .logo span { background: #fff; color: var(--plava); font-size: 13px; padding: 1px 8px; border-radius: 5px }
+  header .pozdrav { margin-top: 10px; font-size: 15px; opacity: .92 }
+  main { max-width: 520px; margin: -40px auto 0; padding: 0 14px 30px }
+  .karta { background: #fff; border-radius: 16px; padding: 18px; margin-bottom: 14px; box-shadow: 0 2px 10px rgba(20, 30, 60, .08) }
+  .kredit .lbl { color: var(--siva); font-size: 14px }
+  .kredit .iznos { font-size: 46px; font-weight: 800; color: var(--zelena); line-height: 1.1; margin: 4px 0 }
+  .kredit .iznos.nula { color: #9aa3b2 }
+  .kredit .vazi { font-size: 14px; color: var(--siva) }
+  .ceka { margin-top: 10px; background: #eef6f1; color: #0d5c36; border-radius: 10px; padding: 9px 12px; font-size: 14px }
+  .upozorenje { margin-top: 10px; background: #fff4e5; color: #8a4b00; border-radius: 10px; padding: 9px 12px; font-size: 14px }
+  h2 { font-size: 17px; margin: 0 0 10px }
+  .clanska { text-align: center }
+  .clanska .bar { background: #fff; padding: 6px 4px 0 }
+  .clanska .kod { font-size: 18px; letter-spacing: 3px; font-weight: 700; margin-top: 4px }
+  .clanska .sifra { color: var(--siva); font-size: 14px; margin-top: 6px }
+  .clanska .sifra b { color: var(--tekst); font-size: 18px; letter-spacing: 2px }
+  .art { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid #edf0f5 }
+  .art:first-of-type { border-top: 0 }
+  .art .n { flex: 1; font-size: 15px }
+  .art .c { color: var(--siva); font-size: 13px }
+  .art .p { background: var(--zelena); color: #fff; font-weight: 800; border-radius: 10px; padding: 6px 9px; font-size: 15px; white-space: nowrap; text-align: center }
+  .art .p small { display: block; font-weight: 600; font-size: 11px; opacity: .9 }
+  .ist { display: flex; justify-content: space-between; padding: 8px 0; border-top: 1px solid #edf0f5; font-size: 14px }
+  .ist:first-of-type { border-top: 0 }
+  .ist .d { color: var(--siva) }
+  .plus { color: var(--zelena); font-weight: 700 } .minus { color: #b42318; font-weight: 700 }
+  ol { margin: 0; padding-left: 20px } ol li { margin: 6px 0; font-size: 14.5px; line-height: 1.4 }
+  .mut { color: var(--siva); font-size: 13px }
+  .greska { background: #fde2e2; color: #8f1d14; border-radius: 12px; padding: 14px; font-size: 15px }
+  footer { text-align: center; color: var(--siva); font-size: 12px; margin-top: 18px }
+  button.osvjezi { width: 100%; padding: 12px; border: 0; border-radius: 12px; background: #e7eefb; color: var(--plava); font-size: 15px; font-weight: 600 }
+</style>
+</head>
+<body>
+<header><div class="logo">MARKET PRO <span>KLUB</span></div><div class="pozdrav" id="pozdrav">Dobro došli!</div></header>
+<main id="app"><div class="karta">Učitavam…</div></main>
+<script>
+'use strict';
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const eur = v => (Math.round((+v || 0) * 100) / 100).toFixed(2).replace('.', ',') + ' €';
+const danas = () => { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); };
+const dat = d => d ? d.slice(8, 10) + '.' + d.slice(5, 7) + '.' : '';
+const C128 = ('212222 222122 222221 121223 121322 131222 122213 122312 132212 221213 221312 231212 112232 122132 122231 113222 123122 123221 223211 221132 221231 213212 223112 312131 311222 321122 321221 312212 322112 322211 212123 212321 232121 111323 131123 131321 112313 132113 132311 211313 231113 231311 112133 112331 132131 113123 113321 133121 313121 211331 231131 213113 213311 213131 311123 311321 331121 312113 312311 332111 314111 221411 431111 111224 111422 121124 121421 141122 141221 112214 112412 122114 122411 142112 142211 241211 221114 413111 241112 134111 111242 121142 121241 114212 124112 124211 411212 421112 421211 212141 214121 412121 111143 111341 131141 114113 114311 411113 411311 113141 114131 311141 411131 211412 211214 211232 2331112').split(' ');
+function barkod(txt) {
+  const codes = [104]; for (const ch of txt) codes.push(ch.charCodeAt(0) - 32);
+  let s = 104; for (let i = 1; i < codes.length; i++) s += codes[i] * i; codes.push(s % 103, 106);
+  let x = 10, b = '';
+  codes.forEach(c => { const p = C128[c]; for (let i = 0; i < p.length; i++) { const w = +p[i]; if (i % 2 === 0) b += `<rect x="${x}" y="0" width="${w}" height="40"/>`; x += w; } });
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${x + 10} 40" preserveAspectRatio="none" style="width:100%;height:80px;display:block" shape-rendering="crispEdges">${b}</svg>`;
+}
+// tajni kod člana: iz linka (#kod) ili zapamćen na ovom telefonu
+function uzmiKod() {
+  const h = location.hash.replace(/^#/, '').trim();
+  if (/^[A-Za-z0-9]{16,32}$/.test(h)) { try { localStorage.setItem('mpk_kod', h); } catch (_) { } return h; }
+  try { return localStorage.getItem('mpk_kod'); } catch (_) { return null; }
+}
+const bajtovi = t => new TextEncoder().encode(t);
+async function sha(t) { return new Uint8Array(await crypto.subtle.digest('SHA-256', bajtovi(t))); }
+async function procitajClana(kod) {
+  const ime = Array.from(await sha('MPKF|' + kod)).map(b => b.toString(16).padStart(2, '0')).join('').slice(0, 24);
+  const r = await fetch('k/' + ime + '.txt?' + Date.now(), { cache: 'no-store' });
+  if (r.status === 404) return null;
+  if (!r.ok) throw new Error('greška ' + r.status);
+  const raw = Uint8Array.from(atob((await r.text()).trim()), c => c.charCodeAt(0));
+  const kljuc = await crypto.subtle.importKey('raw', await sha('MPK1|' + kod), 'AES-CBC', false, ['decrypt']);
+  const txt = new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-CBC', iv: raw.slice(0, 16) }, kljuc, raw.slice(16)));
+  return JSON.parse(txt);
+}
+async function procitajSedmicu() {
+  try { const r = await fetch('sedmica.json?' + Date.now(), { cache: 'no-store' }); return r.ok ? await r.json() : null; } catch (_) { return null; }
+}
+function sedmicaHtml(S) {
+  const d = danas(), sad = (S && S.sedmice || []).filter(s => s.od <= d && s.do >= d), slj = (S && S.sedmice || []).filter(s => s.od > d);
+  let h = '';
+  const lista = (s, naslov) => `<div class="karta"><h2>${naslov}</h2><div class="mut" style="margin:-6px 0 6px">${dat(s.od)} – ${dat(s.do)} · platite punu cijenu, dio vam se vrati kao kredit</div>${s.artikli.map(a => `<div class="art"><div class="n">${esc(a.n)}<div class="c">${eur(a.cijena)}</div></div><div class="p">${a.pct} %<small>${eur(a.cijena * a.pct / 100)} nazad</small></div></div>`).join('')}</div>`;
+  sad.forEach(s => { h += lista(s, '💰 Ove sedmice povrat na'); });
+  slj.slice(0, 1).forEach(s => { h += lista(s, '⏳ Od ' + dat(s.od) + ' povrat na'); });
+  if (!h) h = `<div class="karta"><h2>💰 Povrat ove sedmice</h2><div class="mut">Lista artikala sa povratom za ovu sedmicu još nije objavljena.</div></div>`;
+  return h;
+}
+const kakoRadi = (P) => `<div class="karta"><h2>Kako radi</h2><ol>
+  <li>Na kasi pokažite ovu karticu ili recite svoju šifru.</li>
+  <li>Kad kupite artikal sa liste, platite punu cijenu, a dio vam se vrati kao <b>kredit</b>.</li>
+  <li>Kredit važi od sljedećeg dana${P && P.kreditDana ? ' ' + P.kreditDana + ' dana' : ''}. Na kasi recite "iskoristi kredit" i kasir ga skine sa računa.</li>
+  <li>Svake sedmice su novi artikli sa povratom.</li></ol></div>`;
+async function prikazi() {
+  const app = $('#app'), kod = uzmiKod(), S = await procitajSedmicu(), P = S && S.pravila;
+  if (!window.crypto || !crypto.subtle) { app.innerHTML = `<div class="greska">Ovaj pregledač ne može otvoriti kredit. Otvorite link u Chrome-u ili Safari-ju.</div>` + sedmicaHtml(S); return; }
+  if (!kod) { app.innerHTML = `<div class="karta"><h2>Vaš kredit</h2><p>Otvorite link koji ste dobili SMS-om od Market Pro kluba. Ako niste član, učlanite se besplatno na kasi.</p></div>` + sedmicaHtml(S) + kakoRadi(P); return; }
+  let C;
+  try { C = await procitajClana(kod); } catch (e) { app.innerHTML = `<div class="greska">Ne mogu da učitam vaš kredit (${esc(e.message)}). Provjerite internet i pokušajte ponovo.</div><button class="osvjezi" onclick="prikazi()">Pokušaj ponovo</button>` + sedmicaHtml(S); return; }
+  if (!C) { app.innerHTML = `<div class="greska">Ovaj link nije važeći ili je članstvo obrisano. Na kasi tražite novi link.</div>` + sedmicaHtml(S) + kakoRadi(P); return; }
+  if (C.ime) $('#pozdrav').textContent = 'Zdravo, ' + C.ime + '!';
+  const d = danas(), lots = C.lots || [];
+  const vazi = lots.filter(l => l.ost > 0.004 && l.od <= d && l.do >= d), ceka = lots.filter(l => l.ost > 0.004 && l.od > d);
+  const stanje = vazi.reduce((s, l) => s + l.ost, 0), cekaS = ceka.reduce((s, l) => s + l.ost, 0);
+  const istice = vazi.map(l => l.do).sort()[0], uskoro = istice && (new Date(istice) - new Date(d)) / 864e5 <= 3;
+  let h = `<div class="karta kredit"><div class="lbl">Vaš kredit za sljedeću kupovinu</div><div class="iznos ${stanje > 0 ? '' : 'nula'}">${eur(stanje)}</div>`;
+  h += stanje > 0 ? `<div class="vazi">važi do ${dat(istice)}${vazi.length > 1 ? ' (najstariji dio)' : ''}</div>` : `<div class="vazi">Kupite artikle sa liste ispod i dobićete kredit.</div>`;
+  if (cekaS > 0) h += `<div class="ceka">+ ${eur(cekaS)} važi od ${dat(ceka.map(l => l.od).sort()[0])}</div>`;
+  if (stanje > 0 && uskoro) h += `<div class="upozorenje">Kredit uskoro ističe (${dat(istice)}). Iskoristite ga na sljedećoj kupovini!</div>`;
+  h += `</div>`;
+  h += `<div class="karta clanska"><h2 style="text-align:left">Članska kartica</h2><div class="bar">${barkod(C.kod)}</div><div class="kod">${esc(C.kod)}</div>${C.sifra ? `<div class="sifra">Šifra kluba: <b>${esc(C.sifra)}</b></div>` : ''}<div class="mut" style="margin-top:6px">Pokažite ovo na kasi ili recite šifru.</div></div>`;
+  h += sedmicaHtml(S);
+  const ist = [...(C.pov || []).map(x => ({ dan: x.dan, v: x.v, t: 'Povrat' + (x.st && x.st.length ? ': ' + x.st.map(a => a[0]).join(', ') : '') })), ...(C.isk || []).map(x => ({ dan: x.dan, v: -x.v, t: 'Iskorišten kredit' }))].sort((a, b) => a.dan < b.dan ? 1 : -1).slice(0, 12);
+  if (ist.length) h += `<div class="karta"><h2>Zadnje promjene</h2>${ist.map(x => `<div class="ist"><div><span class="d">${dat(x.dan)}</span> ${esc(x.t)}</div><div class="${x.v > 0 ? 'plus' : 'minus'}">${x.v > 0 ? '+' : '−'}${eur(Math.abs(x.v))}</div></div>`).join('')}</div>`;
+  h += kakoRadi(P);
+  h += `<button class="osvjezi" onclick="prikazi()">Osvježi</button><footer>Ažurirano ${C.az ? esc(C.az.slice(8, 10) + '.' + C.az.slice(5, 7) + '. u ' + C.az.slice(11, 16)) : ''} · Kredit se mijenja nekoliko minuta poslije kupovine.<br>Ovaj link je samo vaš: ne dijelite ga.</footer>`;
+  app.innerHTML = h;
+}
+window.addEventListener('hashchange', prikazi);
+prikazi();
+</script>
+</body>
+</html>
