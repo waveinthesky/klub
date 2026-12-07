@@ -54,7 +54,7 @@
   <div class="ukratko"><b>Kako učestvuješ (ukratko)</b><ol>
     <li>Članstvo je <b>besplatno</b>. Učlaniš se na kasi, uz ime i prezime i broj mobilnog telefona.</li>
     <li>Svake sedmice imamo listu artikala sa <b>e-bonom</b>. Kad kupiš takav artikal, platiš punu cijenu, a dio novca dobiješ nazad kao e-bon.</li>
-    <li>E-bon važi od sljedećeg dana, <b data-p="kreditDana">14</b> dana. Na sljedećoj kupovini ga kasir skine sa računa kao popust.</li>
+    <li>E-bon važi od sljedećeg dana, <b data-p="kreditDana">14</b> dana. Na sljedećoj kupovini ga kasir skine sa računa kao popust: e-bonom plaćaš <b>najviše <span data-p="kreditMaxRacun">30</span> % računa</b>.</li>
     <li>Nema izvlačenja ni sreće: svaki član dobije e-bon po istim pravilima.</li>
   </ol></div>
 
@@ -99,7 +99,9 @@
     <ul>
       <li>E-bon važi <b>od sljedećeg dana, <span data-p="kreditDana">14</span> dana</b>. Datum do kad važi piše u aplikaciji i u SMS-u.</li>
       <li>Na kasi reci <b>"iskoristi e-bon"</b> i pokaži karticu ili reci šifru. Kasir ga skine sa računa kao popust i to piše na fiskalnom računu.</li>
-      <li>E-bonom možeš platiti dio računa ili skoro cijeli račun (do iznosa računa). Ako je e-bon veći od računa, ostatak ostaje za sljedeću kupovinu dok ne istekne.</li>
+      <li>E-bonom možeš platiti <b>najviše <span data-p="kreditMaxRacun">30</span> % iznosa računa</b> (iznos prije skidanja e-bona), bez obzira koliko e-bona imaš. Ostatak računa, najmanje <span data-p="ostatak">70</span> %, plaćaš gotovinom ili karticom. Kasa sama izračuna koliko najviše možeš skinuti.</li>
+      <li>Primjeri: <span id="primjeri">račun 5 € – najviše 1,50 € e-bona; račun 10 € – najviše 3,00 €; račun 20 € – najviše 6,00 €; račun 50 € – najviše 15,00 €; račun 100 € – najviše 30,00 €</span>.</li>
+      <li>E-bon koji ne iskoristiš na tom računu ostaje ti za sljedeće kupovine, do datuma do kad važi.</li>
       <li>Prvo se troši e-bon koji najprije ističe.</li>
       <li>E-bon <b>nije novac</b>: ne možemo ga isplatiti u gotovini, nema kusura, ne prenosi se na drugog člana i ne može se prodati.</li>
     </ul>
@@ -159,7 +161,10 @@
   // vrijednosti idu kao tekst (textContent), nikad kao HTML
   document.querySelectorAll('[data-f]').forEach(el => { const k = el.dataset.f, v = k === 'od' ? dat(F.od) : F[k]; if (v) el.textContent = v; else if (el.textContent.indexOf('___') >= 0) el.classList.add('x'); });
   if (!F.tel) document.querySelectorAll('[data-red="tel"]').forEach(el => el.remove());   // telefon za kupce nije upisan: red se ne prikazuje
-  document.querySelectorAll('[data-p]').forEach(el => { const k = el.dataset.p, v = +P[k]; if (v > 0) el.textContent = k === 'kreditMaxSed' ? eur(v) : String(v); });
+  const pct = +P.kreditMaxRacun > 0 && +P.kreditMaxRacun <= 100 ? +P.kreditMaxRacun : 30;   // e-bonom najviše pct % računa
+  P.kreditMaxRacun = pct; P.ostatak = 100 - pct;
+  document.querySelectorAll('[data-p]').forEach(el => { const k = el.dataset.p, v = +P[k]; if (v > 0) el.textContent = k === 'kreditMaxSed' ? eur(v) : String(v).replace('.', ','); });
+  const pr = document.getElementById('primjeri'); if (pr) pr.textContent = [5, 10, 20, 50, 100].map(r => 'račun ' + r + ' € – najviše ' + eur(Math.floor(r * pct + 1e-6) / 100) + ' e-bona').join('; ');
   if (location.hash === '#stampa') setTimeout(() => print(), 400);
 })();
 </script>

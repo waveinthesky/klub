@@ -146,10 +146,12 @@ function bonoviHtml(S) {
   slj.slice(0, 1).forEach(s => { h += `<div class="sekcija"><div class="sek-nasl"><h2>⏳ Od ${dat(s.od)}</h2><span>sljedeća sedmica</span></div><div class="bonovi slj">${sort(s.artikli).map(red).join('')}</div></div>`; });
   return h;
 }
+// e-bonom se plaća najviše ovoliko % računa (postavka iz programa, u sedmica.json)
+const ebPct = P => { const v = P && +P.kreditMaxRacun; return v > 0 && v <= 100 ? v : 30; };
 const kakoRadi = P => `<div class="sekcija"><div class="sek-nasl"><h2>Kako radi</h2></div><div class="karta koraci">
   <div class="korak"><div>Na kasi pokaži <b>člansku karticu</b> sa telefona ili reci svoju šifru.</div></div>
   <div class="korak"><div>Kupi artikal sa liste <b>E-bonovi ove sedmice</b>: platiš punu cijenu, a dio novca ti se vrati kao <b>e-bon</b>.</div></div>
-  <div class="korak"><div>E-bon važi od sljedećeg dana${P && P.kreditDana ? ' ' + P.kreditDana + ' dana' : ''}. Na kasi reci <b>"iskoristi e-bon"</b> i kasir ga skine sa računa.</div></div>
+  <div class="korak"><div>E-bon važi od sljedećeg dana${P && P.kreditDana ? ' ' + P.kreditDana + ' dana' : ''}. Na kasi reci <b>"iskoristi e-bon"</b> i kasir ga skine sa računa. E-bonom plaćaš <b>do ${ebPct(P)} % računa</b>, a ostatak e-bona ti ostaje.</div></div>
   <div class="korak"><div>Svake sedmice su novi artikli. Dobiješ SMS kad zaradiš e-bon.</div></div></div></div>`;
 function otvoriKarticu(C) {
   const k = $('#kartica');
@@ -187,6 +189,7 @@ async function prikazi() {
     const cip = [];
     if (cekaS > 0) cip.push(`<span class="cip">+ ${eur(cekaS)} od ${dat(ceka.map(l => l.od).sort()[0])}</span>`);
     if (stanje > 0 && ostalo != null && ostalo <= 3) cip.push(`<span class="cip zuto">⏰ ističe ${ostalo <= 0 ? 'danas' : ostalo === 1 ? 'sutra' : 'za ' + ostalo + ' dana'}</span>`);
+    const pp = ebPct(P); if (stanje > 0 && pp < 100) cip.push(`<span class="cip">💡 cijeli e-bon uz račun od ${eur(Math.ceil(stanje * 100 / pp * 100 - 1e-6) / 100)}</span>`);   // e-bonom najviše pp % računa
     if (cip.length) h += `<div class="cipovi">${cip.join('')}</div>`;
     h += `<button class="karticaBtn" id="pokaziKarticu">💳 Pokaži karticu na kasi</button></div>`;
     h += bonoviHtml(S);
