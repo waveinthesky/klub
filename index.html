@@ -147,7 +147,7 @@ const kakoRadi = P => `<div class="sekcija"><div class="sek-nasl"><h2>Kako radi<
   <div class="korak"><div>Na kasi pokaži <b>člansku karticu</b> sa telefona ili reci svoju šifru.</div></div>
   <div class="korak"><div>Kupi artikal sa liste <b>E-bonovi ove sedmice</b>: platiš punu cijenu, a dio novca ti se vrati kao <b>e-bon</b>.</div></div>
   <div class="korak"><div>E-bon važi od sljedećeg dana${P && P.kreditDana ? ' ' + P.kreditDana + ' dana' : ''}. Na kasi reci <b>"iskoristi e-bon"</b> i kasir ga skine sa računa.</div></div>
-  <div class="korak"><div>Svake sedmice su novi artikli. Dobiješ SMS kad zaradiš e-bon.</div></div></div></div>`;
+  <div class="korak"><div>Svake sedmice su novi artikli. Dobiješ SMS kad zaradiš e-bon.</div></div></div><a class="dugme2" href="pravila.html" style="display:block;text-align:center;text-decoration:none">📜 Pravila kluba</a></div>`;
 function otvoriKarticu(C) {
   const k = $('#kartica');
   k.innerHTML = `<img class="logo" src="logo.png" alt="Balkan Market"><div class="ime">${esc(C.ime || 'Član kluba')}</div><div class="mut" style="color:#6b7280">Market Pro Klub</div>
@@ -167,7 +167,7 @@ async function prikazi() {
     if (!kod) {
       app.innerHTML = `<div class="novi-hero"><img src="korpa.png" alt=""><h1>Market Pro Klub</h1><p>Besplatno članstvo. Kupuj artikle sa e-bonom i dio novca ti se vrati za sljedeću kupovinu.</p>
         <div class="prednosti"><div><span>🎁</span>E-bonovi svake sedmice</div><div><span>📱</span>Kartica u telefonu</div><div><span>💸</span>Bez troškova</div></div>
-        <p style="margin-top:14px;font-size:14px">Učlani se na kasi: dovoljan je broj telefona. Već si član? Otvori link iz SMS-a.</p></div>` + bonoviHtml(S) + kakoRadi(P);
+        <p style="margin-top:14px;font-size:14px">Učlani se na kasi: dovoljan je broj telefona. Već si član? Otvori link iz SMS-a.</p></div>` + bonoviHtml(S) + kakoRadi(P) + `<footer>Market Pro 1 · Market Pro 2 · <a href="pravila.html" style="color:inherit">Pravila kluba i lični podaci</a></footer>`;
       return;
     }
     let C;
@@ -190,7 +190,7 @@ async function prikazi() {
     const ist = [...(C.pov || []).map(x => ({ dan: x.dan, v: x.v, t: 'Zaradio e-bon', d: x.st && x.st.length ? x.st.map(a => a[0]).join(', ') : '' })), ...(C.isk || []).map(x => ({ dan: x.dan, v: -x.v, t: 'Iskoristio e-bon', d: 'popust na računu' }))].sort((a, b) => a.dan < b.dan ? 1 : -1).slice(0, 12);
     if (ist.length) h += `<div class="sekcija"><div class="sek-nasl"><h2>Istorija</h2></div><div class="karta">${ist.map(x => `<div class="ist"><div class="ik ${x.v > 0 ? '' : 'm'}">${x.v > 0 ? '🎁' : '🛒'}</div><div class="tx">${esc(x.t)} <small>${dat(x.dan)}${x.d ? ' · ' + esc(x.d) : ''}</small></div><div class="${x.v > 0 ? 'plus' : 'minus'}">${x.v > 0 ? '+' : '−'}${eur(Math.abs(x.v))}</div></div>`).join('')}</div></div>`;
     h += kakoRadi(P);
-    h += `<footer>Ažurirano ${C.az ? esc(C.az.slice(8, 10) + '.' + C.az.slice(5, 7) + '. u ' + C.az.slice(11, 16)) : ''} · e-bon se pojavi par minuta poslije kupovine.<br>🔒 Ovaj link je samo tvoj: ne dijeli ga.<br>Market Pro 1 · Market Pro 2</footer>`;
+    h += `<footer>Ažurirano ${C.az ? esc(C.az.slice(8, 10) + '.' + C.az.slice(5, 7) + '. u ' + C.az.slice(11, 16)) : ''} · e-bon se pojavi par minuta poslije kupovine.<br>🔒 Ovaj link je samo tvoj: ne dijeli ga.<br>Market Pro 1 · Market Pro 2 · <a href="pravila.html" style="color:inherit">Pravila kluba i lični podaci</a></footer>`;
     app.innerHTML = h;
     $('#pokaziKarticu').onclick = () => otvoriKarticu(C);
   } finally { osv.classList.remove('vrti'); }

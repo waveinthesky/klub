@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="sr-Latn-ME">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>Pravila Market Pro Kluba</title>
+<link rel="icon" href="ikona.png" type="image/png">
+<style>
+  :root { --z: #2f9e44; --z2: #1b7031; --zs: #e8f6eb; --c: #e30613; --t: #17202e; --s: #6b7280; --p: #f3f7f2; --l: #e6ece5; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--p); color: var(--t); font-family: -apple-system, "SF Pro Text", "Segoe UI", Roboto, Arial, sans-serif; -webkit-text-size-adjust: 100%; }
+  .traka { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.94); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--l); padding: 10px 16px; display: flex; align-items: center; gap: 10px; }
+  .traka img { height: 30px; width: auto; display: block; }
+  .pill { background: linear-gradient(135deg, #57c965, var(--z)); color: #fff; font-weight: 900; letter-spacing: .14em; font-size: 11px; padding: 4px 9px; border-radius: 999px; }
+  .traka a, .traka button { margin-left: auto; border: 1px solid var(--l); background: #fff; color: var(--z2); border-radius: 999px; padding: 7px 13px; font-size: 14px; font-weight: 700; text-decoration: none; cursor: pointer; }
+  .traka button { margin-left: 6px; }
+  main { max-width: 720px; margin: 0 auto; padding: 18px 16px 40px; }
+  h1 { font-size: 26px; margin: 4px 0 4px; letter-spacing: -.01em; }
+  .pod { color: var(--s); margin: 0 0 16px; font-size: 14.5px; }
+  .ukratko { background: linear-gradient(140deg, #57c965 0%, var(--z) 45%, var(--z2) 100%); color: #fff; border-radius: 22px; padding: 18px 20px; margin-bottom: 16px; }
+  .ukratko > b { display: block; font-size: 16px; margin-bottom: 6px; }
+  .ukratko ol { margin: 0; padding-left: 20px; line-height: 1.55; font-size: 15px; }
+  section { background: #fff; border: 1px solid var(--l); border-radius: 18px; padding: 14px 18px; margin-top: 12px; break-inside: avoid; }
+  h2 { font-size: 17px; margin: 0 0 6px; }
+  h2 span { color: var(--z); margin-right: 6px; }
+  p, li { font-size: 15px; line-height: 1.55; }
+  p { margin: 6px 0; }
+  ul { margin: 6px 0; padding-left: 20px; }
+  .x { background: #fff6d6; border-radius: 4px; padding: 0 4px; color: #6b4e00; }
+  .nap { background: var(--zs); border-radius: 12px; padding: 10px 12px; font-size: 14.5px; }
+  footer { text-align: center; color: var(--s); font-size: 12.5px; margin-top: 22px; line-height: 1.6; }
+  @media print {
+    @page { margin: 14mm; }
+    html, body { background: #fff; }
+    .traka { position: static; border: 0; padding: 0 0 8px; }
+    .traka a, .traka button { display: none; }
+    main { max-width: none; padding: 0; }
+    section { border: 0; border-top: 1px solid #ccc; border-radius: 0; padding: 8px 0; margin: 0; }
+    .ukratko { background: #fff; color: #000; border: 2px solid var(--z); }
+    p, li { font-size: 11.5pt; line-height: 1.4; }
+    .x { background: none; padding: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="traka"><img src="logo.png" alt="Balkan Market"><span class="pill">KLUB</span><a href="./" id="nazad">← Klub</a><button onclick="print()">🖨 Odštampaj</button></div>
+<main>
+  <h1>Pravila Market Pro Kluba</h1>
+  <p class="pod">Program vjernosti za kupce prodavnica Market Pro 1 i Market Pro 2. Pravila važe od <b data-f="od">__________</b>.</p>
+
+  <div class="ukratko"><b>Ukratko</b><ol>
+    <li>Članstvo je <b>besplatno</b>. Učlaniš se na kasi, uz broj mobilnog telefona.</li>
+    <li>Svake sedmice imamo listu artikala sa <b>e-bonom</b>. Kad kupiš takav artikal, platiš punu cijenu, a dio novca dobiješ nazad kao e-bon.</li>
+    <li>E-bon važi od sljedećeg dana, <b data-p="kreditDana">14</b> dana. Na sljedećoj kupovini ga kasir skine sa računa kao popust.</li>
+    <li>Nema izvlačenja ni sreće: svaki član dobije e-bon po istim pravilima.</li>
+  </ol></div>
+
+  <section><h2><span>1.</span>Ko organizuje klub</h2>
+    <p>Organizator Market Pro Kluba je <b data-f="naziv">BALKAN D.O.O.</b>, sa sjedištem <span data-f="adresa">__________</span>, PIB <span data-f="pib">__________</span> (u daljem tekstu: "mi").</p>
+    <p>Klub važi u prodavnicama: <span data-f="prodavnice">Market Pro 1 i Market Pro 2</span>.</p>
+  </section>
+
+  <section><h2><span>2.</span>Šta je Market Pro Klub</h2>
+    <p>Market Pro Klub je <b>program vjernosti</b>: članovi za kupovinu određenih artikala dobijaju popust za sljedeću kupovinu (e-bon). Klub <b>nije igra na sreću ni nagradna igra</b>: nema izvlačenja, žrebanja ni slučajnog dobitka. Članstvo je besplatno i ne obavezuje te da kupuješ.</p>
+  </section>
+
+  <section><h2><span>3.</span>Ko može biti član</h2>
+    <ul>
+      <li>Svaka punoljetna osoba (18 godina i više) koja ima broj mobilnog telefona.</li>
+      <li>Jedan broj telefona = jedno članstvo. Članstvo je lično i ne prenosi se na drugu osobu.</li>
+      <li>Klub je za kupovinu za ličnu i porodičnu potrošnju. Firme i preprodavci nisu članovi kluba.</li>
+    </ul>
+  </section>
+
+  <section><h2><span>4.</span>Kako se učlaniti</h2>
+    <ul>
+      <li>Na kasi reci da želiš u klub i daj broj mobilnog telefona. Ime nije obavezno.</li>
+      <li>Na telefon ti stigne SMS sa kodom; kod reci kasiru. Tako potvrđujemo da je broj tvoj.</li>
+      <li>Kasir te pita da li pristaješ da čuvamo tvoj broj i kupovine u klubu (vidi tačku 10). Bez tog pristanka ne možemo te upisati.</li>
+      <li>Dobiješ <b>šifru kluba</b> (4 cifre) i <b>karticu u telefonu</b> (link iz SMS-a). Na kasi pokažeš karticu ili kažeš šifru.</li>
+    </ul>
+  </section>
+
+  <section><h2><span>5.</span>Kako dobiti e-bon</h2>
+    <ul>
+      <li>Svake sedmice objavimo listu <b>artikala sa e-bonom</b>: u prodavnici (uz artikal i na plakatu) i u aplikaciji kluba. Uz svaki artikal piše koliko e-bona dobiješ.</li>
+      <li>Na te artikle platiš <b>punu cijenu</b>. E-bon je dio plaćenog iznosa tog artikla (piše u procentima i u eurima).</li>
+      <li>E-bon dobiješ samo ako na kasi pokažeš karticu ili kažeš šifru <b>dok kasir kuca račun</b>. Kasnije ga ne možemo dodati.</li>
+      <li>Artikli koji nisu na listi te sedmice <b>ne daju e-bon</b>.</li>
+      <li>Najviše možeš dobiti <b data-p="kreditMaxSed">3,00 €</b> e-bona u jednoj sedmici.</li>
+      <li>Kad zaradiš e-bon, dobiješ SMS, a stanje vidiš u aplikaciji (par minuta poslije kupovine).</li>
+    </ul>
+  </section>
+
+  <section><h2><span>6.</span>Kako koristiti e-bon</h2>
+    <ul>
+      <li>E-bon važi <b>od sljedećeg dana, <span data-p="kreditDana">14</span> dana</b>. Datum do kad važi piše u aplikaciji i u SMS-u.</li>
+      <li>Na kasi reci <b>"iskoristi e-bon"</b> i pokaži karticu ili reci šifru. Kasir ga skine sa računa kao popust i to piše na fiskalnom računu.</li>
+      <li>E-bonom možeš platiti dio računa ili skoro cijeli račun (do iznosa računa). Ako je e-bon veći od računa, ostatak ostaje za sljedeću kupovinu dok ne istekne.</li>
+      <li>Prvo se troši e-bon koji najprije ističe.</li>
+      <li>E-bon <b>nije novac</b>: ne možemo ga isplatiti u gotovini, nema kusura, ne prenosi se na drugog člana i ne može se prodati.</li>
+    </ul>
+  </section>
+
+  <section><h2><span>7.</span>Istek e-bona</h2>
+    <p>E-bon koji ne iskoristiš do datuma važenja <b>istekne</b> i ne može se vratiti ni nadoknaditi. Aplikacija te upozori kad e-bon uskoro ističe.</p>
+  </section>
+
+  <section><h2><span>8.</span>Vraćanje robe</h2>
+    <p>Ako vratiš artikal za koji si dobio e-bon, možemo poništiti e-bon za taj artikal. Ako je taj e-bon već iskorišten, za njegov iznos možemo umanjiti novac koji ti vraćamo. Tvoja prava iz zakona o zaštiti potrošača (reklamacija) ostaju ista.</p>
+  </section>
+
+  <section><h2><span>9.</span>Zloupotreba</h2>
+    <p>Ako neko daje lažne podatke, koristi tuđu karticu ili šifru, ili pokušava da dobije e-bon na nepošten način (npr. za tuđe kupovine ili preprodaju), možemo poništiti taj e-bon i isključiti člana iz kluba.</p>
+  </section>
+
+  <section><h2><span>10.</span>Tvoji lični podaci</h2>
+    <ul>
+      <li><b>Ko ih čuva (rukovalac):</b> <span data-f="naziv">BALKAN D.O.O.</span>, kontakt u tački 14.</li>
+      <li><b>Koje podatke čuvamo:</b> broj mobilnog telefona, ime (samo ako ga daš), broj kartice i šifru kluba, datum učlanjenja i pristanka, i kupovine u klubu (datum, iznos računa, artikli sa e-bonom, zarađen i iskorišten e-bon).</li>
+      <li><b>Zašto:</b> da vodimo tvoje članstvo i e-bon, da ti pošaljemo SMS o klubu i da pratimo koliko klub koristi kupcima i prodavnici.</li>
+      <li><b>Na osnovu čega:</b> tvog pristanka pri učlanjenju. Pristanak možeš povući bilo kad (tačka 13).</li>
+      <li><b>Kome ih dajemo:</b> nikome ih ne prodajemo i ne dajemo drugim firmama radi reklama. SMS šaljemo preko svog telefona. Aplikacija kluba na internetu prikazuje stanje e-bona samo <b>šifrovano</b>, bez broja telefona; može ga otvoriti samo onaj ko ima tvoj lični link (ne dijeli ga).</li>
+      <li><b>Koliko dugo:</b> dok si član. Kad izađeš iz kluba, brišemo tvoj broj telefona, ime i šifru; kupovine ostaju samo kao statistika bez podataka po kojima se zna ko si.</li>
+      <li><b>Tvoja prava:</b> da saznaš koje podatke imamo o tebi, da ih ispravimo, da ih obrišemo, da povučeš pristanak i da se žališ <b>Agenciji za zaštitu ličnih podataka i slobodan pristup informacijama</b> (www.azlp.me) ako misliš da tvoje podatke ne koristimo po zakonu.</li>
+    </ul>
+  </section>
+
+  <section><h2><span>11.</span>SMS poruke</h2>
+    <p>Šaljemo ti samo poruke o klubu: kod za potvrdu broja, šifru kluba, link aplikacije i obavještenje kad zaradiš e-bon. Reklamne poruke ne šaljemo bez tvog posebnog pristanka. Ako ne želiš SMS o e-bonu, reci na kasi ili nam se javi (tačka 14).</p>
+  </section>
+
+  <section><h2><span>12.</span>Izmjene pravila i prestanak kluba</h2>
+    <p>Listu artikala sa e-bonom mijenjamo svake sedmice. Ostala pravila možemo izmijeniti; izmjene objavimo u prodavnicama i u aplikaciji najmanje 7 dana prije nego počnu da važe. Ako klub prestane da radi, to objavimo unaprijed, a e-bon koji si već zaradio možeš iskoristiti do datuma do kad važi.</p>
+  </section>
+
+  <section><h2><span>13.</span>Izlazak iz kluba</h2>
+    <p>Iz kluba možeš izaći bilo kad, besplatno: reci na kasi ili nam se javi. Tada brišemo tvoje podatke (tačka 10), a neiskorišten e-bon prestaje da važi.</p>
+  </section>
+
+  <section><h2><span>14.</span>Kontakt</h2>
+    <p><b data-f="naziv">BALKAN D.O.O.</b><br><span data-f="adresa">__________</span><br>Telefon: <span data-f="tel">__________</span><br>E-mail: <span data-f="email">__________</span></p>
+    <p class="nap">Pitanja, prigovori, uvid u podatke ili brisanje: na kasi u prodavnici, telefonom ili e-mailom. Odgovaramo bez odlaganja.</p>
+  </section>
+
+  <footer>Pravila važe od <span data-f="od">__________</span>. Ova pravila su istaknuta i u prodavnicama Market Pro 1 i Market Pro 2.</footer>
+</main>
+<script>
+'use strict';
+(async () => {
+  const eur = v => (Math.round((+v || 0) * 100) / 100).toFixed(2).replace('.', ',') + ' €';
+  const dat = d => /^\d{4}-\d{2}-\d{2}$/.test(d || '') ? d.slice(8, 10) + '.' + d.slice(5, 7) + '.' + d.slice(0, 4) + '.' : '';
+  let P = {};
+  try { const r = await fetch('sedmica.json?' + Date.now(), { cache: 'no-store' }); if (r.ok) P = (await r.json()).pravila || {}; } catch (_) { }
+  const F = P.firma || {};
+  // vrijednosti idu kao tekst (textContent), nikad kao HTML
+  document.querySelectorAll('[data-f]').forEach(el => { const k = el.dataset.f, v = k === 'od' ? dat(F.od) : F[k]; if (v) el.textContent = v; else if (el.textContent.indexOf('___') >= 0) el.classList.add('x'); });
+  document.querySelectorAll('[data-p]').forEach(el => { const k = el.dataset.p, v = +P[k]; if (v > 0) el.textContent = k === 'kreditMaxSed' ? eur(v) : String(v); });
+  if (location.hash === '#stampa') setTimeout(() => print(), 400);
+})();
+</script>
+</body>
+</html>
