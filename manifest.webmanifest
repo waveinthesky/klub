@@ -1,9 +1,12 @@
 {
   "name": "Market Pro Klub",
-  "short_name": "Market Pro",
-  "description": "Kredit i povrat za članove Market Pro kluba",
+  "short_name": "Market Pro Klub",
+  "description": "E-bonovi i članska kartica Market Pro kluba",
   "display": "standalone",
-  "background_color": "#f3f5f9",
-  "theme_color": "#1f5fbf",
-  "icons": [{ "src": "ikona.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+  "background_color": "#f3f7f2",
+  "theme_color": "#2f9e44",
+  "icons": [
+    { "src": "ikona.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "ikona.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
 }
