@@ -21,7 +21,6 @@
   .prav { margin-left: auto; height: 38px; display: inline-flex; align-items: center; gap: 5px; padding: 0 13px; border-radius: 999px; border: 1px solid var(--l); background: #fff; color: var(--z2); font-size: 14px; font-weight: 800; text-decoration: none; white-space: nowrap; }
   .prav + .osv { margin-left: 8px; }
   @media (max-width: 420px) { .traka { gap: 7px; padding-left: 12px; padding-right: 12px; } .traka img { height: 25px; } .pill { padding: 3px 7px; letter-spacing: .1em; } .prav { padding: 0 10px; font-size: 13px; height: 36px; } .osv { width: 36px; height: 36px; flex: none; } }
-  .org { display: block; margin-top: 6px; font-size: 11.5px; }
   .osv.vrti { animation: vrti .8s linear infinite; }
   @keyframes vrti { to { transform: rotate(360deg); } }
   main { max-width: 520px; margin: 0 auto; padding: 16px 14px 34px; padding-bottom: max(34px, env(safe-area-inset-bottom)); }
@@ -147,13 +146,11 @@ function bonoviHtml(S) {
   slj.slice(0, 1).forEach(s => { h += `<div class="sekcija"><div class="sek-nasl"><h2>⏳ Od ${dat(s.od)}</h2><span>sljedeća sedmica</span></div><div class="bonovi slj">${sort(s.artikli).map(red).join('')}</div></div>`; });
   return h;
 }
-// organizator kluba (podaci firme iz programa, idu u sedmica.json)
-const org = P => { const F = (P && P.firma) || {}; const d = [F.naziv, F.adresa, F.pib ? 'PIB ' + F.pib : '', F.email].filter(Boolean).map(esc).join(' · '); return d ? `<span class="org">Organizator: ${d}</span>` : ''; };
 const kakoRadi = P => `<div class="sekcija"><div class="sek-nasl"><h2>Kako radi</h2></div><div class="karta koraci">
   <div class="korak"><div>Na kasi pokaži <b>člansku karticu</b> sa telefona ili reci svoju šifru.</div></div>
   <div class="korak"><div>Kupi artikal sa liste <b>E-bonovi ove sedmice</b>: platiš punu cijenu, a dio novca ti se vrati kao <b>e-bon</b>.</div></div>
   <div class="korak"><div>E-bon važi od sljedećeg dana${P && P.kreditDana ? ' ' + P.kreditDana + ' dana' : ''}. Na kasi reci <b>"iskoristi e-bon"</b> i kasir ga skine sa računa.</div></div>
-  <div class="korak"><div>Svake sedmice su novi artikli. Dobiješ SMS kad zaradiš e-bon.</div></div></div><a class="dugme2" href="pravila.html" style="display:block;text-align:center;text-decoration:none">📜 Pravila kluba</a></div>`;
+  <div class="korak"><div>Svake sedmice su novi artikli. Dobiješ SMS kad zaradiš e-bon.</div></div></div></div>`;
 function otvoriKarticu(C) {
   const k = $('#kartica');
   k.innerHTML = `<img class="logo" src="logo.png" alt="Balkan Market"><div class="ime">${esc(C.ime || 'Član kluba')}</div><div class="mut" style="color:#6b7280">Market Pro Klub</div>
@@ -173,7 +170,7 @@ async function prikazi() {
     if (!kod) {
       app.innerHTML = `<div class="novi-hero"><img src="korpa.png" alt=""><h1>Market Pro Klub</h1><p>Besplatno članstvo. Kupuj artikle sa e-bonom i dio novca ti se vrati za sljedeću kupovinu.</p>
         <div class="prednosti"><div><span>🎁</span>E-bonovi svake sedmice</div><div><span>📱</span>Kartica u telefonu</div><div><span>💸</span>Bez troškova</div></div>
-        <p style="margin-top:14px;font-size:14px">Učlani se na kasi: dovoljan je broj telefona. Već si član? Otvori link iz SMS-a.</p></div>` + bonoviHtml(S) + kakoRadi(P) + `<footer>Market Pro 1 · Market Pro 2 · <a href="pravila.html" style="color:inherit">Pravila kluba i lični podaci</a>${org(P)}</footer>`;
+        <p style="margin-top:14px;font-size:14px">Učlani se na kasi: dovoljni su ime i broj telefona. Već si član? Otvori link iz SMS-a.</p></div>` + bonoviHtml(S) + kakoRadi(P);
       return;
     }
     let C;
@@ -196,7 +193,7 @@ async function prikazi() {
     const ist = [...(C.pov || []).map(x => ({ dan: x.dan, v: x.v, t: 'Zaradio e-bon', d: x.st && x.st.length ? x.st.map(a => a[0]).join(', ') : '' })), ...(C.isk || []).map(x => ({ dan: x.dan, v: -x.v, t: 'Iskoristio e-bon', d: 'popust na računu' }))].sort((a, b) => a.dan < b.dan ? 1 : -1).slice(0, 12);
     if (ist.length) h += `<div class="sekcija"><div class="sek-nasl"><h2>Istorija</h2></div><div class="karta">${ist.map(x => `<div class="ist"><div class="ik ${x.v > 0 ? '' : 'm'}">${x.v > 0 ? '🎁' : '🛒'}</div><div class="tx">${esc(x.t)} <small>${dat(x.dan)}${x.d ? ' · ' + esc(x.d) : ''}</small></div><div class="${x.v > 0 ? 'plus' : 'minus'}">${x.v > 0 ? '+' : '−'}${eur(Math.abs(x.v))}</div></div>`).join('')}</div></div>`;
     h += kakoRadi(P);
-    h += `<footer>Ažurirano ${C.az ? esc(C.az.slice(8, 10) + '.' + C.az.slice(5, 7) + '. u ' + C.az.slice(11, 16)) : ''} · e-bon se pojavi par minuta poslije kupovine.<br>🔒 Ovaj link je samo tvoj: ne dijeli ga.<br>Market Pro 1 · Market Pro 2 · <a href="pravila.html" style="color:inherit">Pravila kluba i lični podaci</a>${org(P)}</footer>`;
+    h += `<footer>Ažurirano ${C.az ? esc(C.az.slice(8, 10) + '.' + C.az.slice(5, 7) + '. u ' + C.az.slice(11, 16)) : ''} · e-bon se pojavi par minuta poslije kupovine.<br>🔒 Ovaj link je samo tvoj: ne dijeli ga.<br>Market Pro 1 · Market Pro 2</footer>`;
     app.innerHTML = h;
     $('#pokaziKarticu').onclick = () => otvoriKarticu(C);
   } finally { osv.classList.remove('vrti'); }
