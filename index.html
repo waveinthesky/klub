@@ -63,6 +63,8 @@
   .ist .ik.m { background: #fff0f0; }
   .ist .tx { flex: 1; min-width: 0; font-size: 14.5px; }
   .ist .tx small { display: block; color: var(--s); font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cip.propalo { background: rgba(0,0,0,.18); border-color: rgba(255,255,255,.25); }
+  .ist.prop .ik { background: #f1f3f5; } .ist.prop .tx { color: #6b7280; } .prop-v { color: #9aa3ae; font-weight: 800; text-decoration: line-through; }
   .plus { color: var(--z2); font-weight: 800; } .minus { color: var(--c); font-weight: 800; }
   .koraci { counter-reset: k; display: flex; flex-direction: column; gap: 12px; }
   .korak { display: flex; gap: 12px; align-items: flex-start; font-size: 14.5px; line-height: 1.4; }
@@ -136,6 +138,7 @@ const T = {
     plusOd: (v, d) => `+ ${v} od ${d}`, istice: n => '⏰ ističe ' + (n <= 0 ? 'danas' : n === 1 ? 'sutra' : 'za ' + n + ' dana'),
     cijeli: v => '💡 cijeli e-bon uz račun od ' + v, pokazi: '💳 Pokaži karticu na kasi',
     istorija: 'Istorija', zaradio: 'Zaradio e-bon', iskoristio: 'Iskoristio e-bon', popust: 'popust na računu',
+    propalo: v => `⌛ propalo ${v}: nije iskorišteno na vrijeme`, istekao: 'E-bon istekao', istekaoD: 'nije iskorišten na vrijeme',
     azur: (d, s) => `Ažurirano ${d} u ${s}`, pojavi: 'e-bon se pojavi par minuta poslije kupovine.', samoTvoj: '🔒 Ovaj link je samo tvoj: ne dijeli ga.'
   },
   sq: {
@@ -160,6 +163,7 @@ const T = {
     plusOd: (v, d) => `+ ${v} nga ${d}`, istice: n => '⏰ skadon ' + (n <= 0 ? 'sot' : n === 1 ? 'nesër' : 'pas ' + n + ' ditësh'),
     cijeli: v => '💡 gjithë e-boni me faturë prej ' + v, pokazi: '💳 Trego kartën në arkë',
     istorija: 'Historia', zaradio: 'Fitove e-bon', iskoristio: 'Përdore e-bonin', popust: 'zbritje në faturë',
+    propalo: v => `⌛ skadoi ${v}: nuk u përdor në kohë`, istekao: 'E-boni skadoi', istekaoD: 'nuk u përdor në kohë',
     azur: (d, s) => `Përditësuar më ${d} në ${s}`, pojavi: 'e-boni shfaqet disa minuta pas blerjes.', samoTvoj: '🔒 Kjo lidhje është vetëm e jotja: mos e ndaj me të tjerë.'
   }
 };
@@ -256,6 +260,7 @@ async function prikazi() {
     const d = danas(), lots = C.lots || [];
     const vazi = lots.filter(l => l.ost > 0.004 && l.od <= d && l.do >= d), ceka = lots.filter(l => l.ost > 0.004 && l.od > d);
     const stanje = vazi.reduce((s, l) => s + l.ost, 0), cekaS = ceka.reduce((s, l) => s + l.ost, 0);
+    const propali = lots.filter(l => l.ost > 0.004 && l.do < d), propaloS = propali.reduce((s, l) => s + l.ost, 0);
     const istice = vazi.map(l => l.do).sort()[0], ostalo = istice ? dana(d, istice) : null;
     let h = `<div class="pozdrav">${t('zdravo')}${C.ime ? ', ' + esc(C.ime) : ''} 👋</div><div class="podpozdrav">${t('clanKluba')} · ${esc(C.kod)}</div>`;
     h += `<div class="hero ${stanje > 0 ? '' : 'nula'}"><div class="lbl">${stanje > 0 ? t('tvojSlj') : t('tvoj')}</div><div class="iznos">${eur(stanje)}</div>`;
@@ -263,12 +268,13 @@ async function prikazi() {
     const cip = [];
     if (cekaS > 0) cip.push(`<span class="cip">${t('plusOd', eur(cekaS), dat(ceka.map(l => l.od).sort()[0]))}</span>`);
     if (stanje > 0 && ostalo != null && ostalo <= 3) cip.push(`<span class="cip zuto">${t('istice', ostalo)}</span>`);
+    if (propaloS > 0.004) cip.push(`<span class="cip propalo">${t('propalo', eur(propaloS))}</span>`);
     const pp = ebPct(P); if (stanje > 0 && pp < 100) cip.push(`<span class="cip">${t('cijeli', eur(Math.ceil(stanje * 100 / pp * 100 - 1e-6) / 100))}</span>`);   // e-bonom najviše pp % računa
     if (cip.length) h += `<div class="cipovi">${cip.join('')}</div>`;
     h += `<button class="karticaBtn" id="pokaziKarticu">${t('pokazi')}</button></div>`;
     h += bonoviHtml(S);
-    const ist = [...(C.pov || []).map(x => ({ dan: x.dan, v: x.v, t: t('zaradio'), d: x.st && x.st.length ? x.st.map(a => a[0]).join(', ') : '' })), ...(C.isk || []).map(x => ({ dan: x.dan, v: -x.v, t: t('iskoristio'), d: t('popust') }))].sort((a, b) => a.dan < b.dan ? 1 : -1).slice(0, 12);
-    if (ist.length) h += `<div class="sekcija"><div class="sek-nasl"><h2>${t('istorija')}</h2></div><div class="karta">${ist.map(x => `<div class="ist"><div class="ik ${x.v > 0 ? '' : 'm'}">${x.v > 0 ? '🎁' : '🛒'}</div><div class="tx">${esc(x.t)} <small>${dat(x.dan)}${x.d ? ' · ' + esc(x.d) : ''}</small></div><div class="${x.v > 0 ? 'plus' : 'minus'}">${x.v > 0 ? '+' : '−'}${eur(Math.abs(x.v))}</div></div>`).join('')}</div></div>`;
+    const ist = [...(C.pov || []).map(x => ({ dan: x.dan, v: x.v, t: t('zaradio'), d: x.st && x.st.length ? x.st.map(a => a[0]).join(', ') : '' })), ...(C.isk || []).map(x => ({ dan: x.dan, v: -x.v, t: t('iskoristio'), d: t('popust') })), ...propali.map(l => ({ dan: l.do, v: -l.ost, t: t('istekao'), d: t('istekaoD'), p: 1 }))].sort((a, b) => a.dan < b.dan ? 1 : -1).slice(0, 12);
+    if (ist.length) h += `<div class="sekcija"><div class="sek-nasl"><h2>${t('istorija')}</h2></div><div class="karta">${ist.map(x => `<div class="ist ${x.p ? 'prop' : ''}"><div class="ik ${x.v > 0 ? '' : 'm'}">${x.p ? '⌛' : x.v > 0 ? '🎁' : '🛒'}</div><div class="tx">${esc(x.t)} <small>${dat(x.dan)}${x.d ? ' · ' + esc(x.d) : ''}</small></div><div class="${x.p ? 'prop-v' : x.v > 0 ? 'plus' : 'minus'}">${x.v > 0 ? '+' : '−'}${eur(Math.abs(x.v))}</div></div>`).join('')}</div></div>`;
     h += kakoRadi(P);
     h += `<footer>${C.az ? esc(t('azur', C.az.slice(8, 10) + '.' + C.az.slice(5, 7) + '.', C.az.slice(11, 16))) + ' · ' : ''}${t('pojavi')}<br>${t('samoTvoj')}<br>Market Pro 1 · Market Pro 2</footer>`;
     app.innerHTML = h;
