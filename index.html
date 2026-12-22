@@ -216,8 +216,9 @@ async function procitajSedmicu() {
 }
 function bonoviHtml(S) {
   const d = danas(), L = (S && S.sedmice) || [], sad = L.filter(s => s.od <= d && s.do >= d), slj = L.filter(s => s.od > d).sort((a, b) => a.od < b.od ? -1 : 1);
-  const sort = A => A.slice().sort((a, b) => b.cijena * b.pct - a.cijena * a.pct);
-  const red = a => `<div class="bon"><div class="pct">${a.pct}%</div><div class="n">${esc(a.n)}<small>${t('cijena')} ${eur(a.cijena)}</small></div><div class="v"><b>+${eur(a.cijena * a.pct / 100)}</b><small>${t('poKom')}</small></div></div>`;
+  // pokazuje se samo procenat e-bona, ne iznos u eurima po komadu
+  const sort = A => A.slice().sort((a, b) => b.pct - a.pct || String(a.n).localeCompare(String(b.n)));
+  const red = a => `<div class="bon"><div class="pct">${a.pct}%</div><div class="n">${esc(a.n)}<small>${t('cijena')} ${eur(a.cijena)}</small></div></div>`;
   let h = '';
   if (sad.length) sad.forEach(s => { h += `<div class="sekcija"><div class="sek-nasl"><h2><span class="uzivo"></span>${t('ebSed')}</h2><span>${t('doD', dat(s.do))}</span></div><div class="bonovi">${sort(s.artikli).map(red).join('')}</div></div>`; });
   else h += `<div class="sekcija"><div class="sek-nasl"><h2>🎁 ${t('ebSed')}</h2></div><div class="prazno"><div class="ik">🎁</div>${t('uskoro')}</div></div>`;
