@@ -201,9 +201,16 @@ function uzmiKod() {
 }
 const bajtovi = t => new TextEncoder().encode(t);
 async function sha(t) { return new Uint8Array(await crypto.subtle.digest('SHA-256', bajtovi(t))); }
+// svježi podaci: na GitHub Pages stranica se objavi tek 30-60 s poslije promjene, a direktno iz spremišta (raw) odmah.
+// Prvo se pita raw (najviše 4 s), pa ako ne uspije, obična adresa stranice.
+const RAW = /github\.io$/.test(location.hostname) ? 'https://raw.githubusercontent.com/waveinthesky/klub/main/' : null;
+async function svjeze(put) {
+  if (RAW) { try { const ac = new AbortController(), tm = setTimeout(() => ac.abort(), 4000); const r = await fetch(RAW + put + '?t=' + Date.now(), { cache: 'no-store', signal: ac.signal }); clearTimeout(tm); if (r.ok || r.status === 404) return r; } catch (_) { } }
+  return fetch(put + '?' + Date.now(), { cache: 'no-store' });
+}
 async function procitajClana(kod) {
   const ime = Array.from(await sha('MPKF|' + kod)).map(b => b.toString(16).padStart(2, '0')).join('').slice(0, 24);
-  const r = await fetch('k/' + ime + '.txt?' + Date.now(), { cache: 'no-store' });
+  const r = await svjeze('k/' + ime + '.txt');
   if (r.status === 404) return null;
   if (!r.ok) throw new Error('greška ' + r.status);
   const raw = Uint8Array.from(atob((await r.text()).trim()), c => c.charCodeAt(0));
@@ -212,7 +219,7 @@ async function procitajClana(kod) {
   return JSON.parse(txt);
 }
 async function procitajSedmicu() {
-  try { const r = await fetch('sedmica.json?' + Date.now(), { cache: 'no-store' }); return r.ok ? await r.json() : null; } catch (_) { return null; }
+  try { const r = await svjeze('sedmica.json'); return r.ok ? await r.json() : null; } catch (_) { return null; }
 }
 function bonoviHtml(S) {
   const d = danas(), L = (S && S.sedmice) || [], sad = L.filter(s => s.od <= d && s.do >= d), slj = L.filter(s => s.od > d).sort((a, b) => a.od < b.od ? -1 : 1);
@@ -243,10 +250,10 @@ function otvoriKarticu(C) {
   $('#zatvoriKarticu').onclick = () => k.classList.remove('otvorena');
 }
 let CLAN = null;
-async function prikazi() {
-  const app = $('#app'), osv = $('#osv'); osv.classList.add('vrti');
+async function prikazi(tiho) {
+  const app = $('#app'), osv = $('#osv'); if (!tiho) osv.classList.add('vrti');
   try {
-    const kod = uzmiKod(), S = await procitajSedmicu(), P = S && S.pravila;
+    const kod = uzmiKod(), pC = kod && window.crypto && crypto.subtle ? procitajClana(kod).then(c => ({ c }), e => ({ e })) : null, S = await procitajSedmicu(), P = S && S.pravila;
     if (!window.crypto || !crypto.subtle) { app.innerHTML = `<div class="greska">${t('preglednik')}</div>` + bonoviHtml(S); return; }
     if (!kod) {
       app.innerHTML = `<div class="novi-hero"><img src="korpa.png" alt=""><h1>Market Pro Klub</h1><p>${t('noviP')}</p>
@@ -255,7 +262,7 @@ async function prikazi() {
       return;
     }
     let C;
-    try { C = await procitajClana(kod); } catch (e) { app.innerHTML = `<div class="greska">${t('neMogu', esc(e.message))}</div><button class="dugme2" onclick="prikazi()">${t('ponovo')}</button>` + bonoviHtml(S); return; }
+    try { const x = await pC; if (x.e) throw x.e; C = x.c; } catch (e) { app.innerHTML = `<div class="greska">${t('neMogu', esc(e.message))}</div><button class="dugme2" onclick="prikazi()">${t('ponovo')}</button>` + bonoviHtml(S); return; }
     if (!C) { app.innerHTML = `<div class="greska">${t('nevazeci')}</div>` + bonoviHtml(S) + kakoRadi(P); return; }
     CLAN = C;
     const d = danas(), lots = C.lots || [];
@@ -278,7 +285,8 @@ async function prikazi() {
     if (ist.length) h += `<div class="sekcija"><div class="sek-nasl"><h2>${t('istorija')}</h2></div><div class="karta">${ist.map(x => `<div class="ist ${x.p ? 'prop' : ''}"><div class="ik ${x.v > 0 ? '' : 'm'}">${x.p ? '⌛' : x.v > 0 ? '🎁' : '🛒'}</div><div class="tx">${esc(x.t)} <small>${dat(x.dan)}${x.d ? ' · ' + esc(x.d) : ''}</small></div><div class="${x.p ? 'prop-v' : x.v > 0 ? 'plus' : 'minus'}">${x.v > 0 ? '+' : '−'}${eur(Math.abs(x.v))}</div></div>`).join('')}</div></div>`;
     h += kakoRadi(P);
     h += `<footer>${C.az ? esc(t('azur', C.az.slice(8, 10) + '.' + C.az.slice(5, 7) + '.', C.az.slice(11, 16))) + ' · ' : ''}${t('pojavi')}<br>${t('samoTvoj')}<br>Market Pro 1 · Market Pro 2</footer>`;
-    app.innerHTML = h;
+    if (tiho && h === window.zadnjiPrikaz) return;
+    window.zadnjiPrikaz = h; app.innerHTML = h;
     $('#pokaziKarticu').onclick = () => otvoriKarticu(C);
   } finally { osv.classList.remove('vrti'); }
 }
@@ -286,6 +294,8 @@ $('#osv').onclick = () => prikazi();
 postaviJezik();
 window.addEventListener('hashchange', prikazi);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) prikazi(); });
+// dok je aplikacija otvorena na ekranu: provjera svakih 20 s (novi e-bon se pojavi sam, bez klika na ↻)
+setInterval(() => { if (!document.hidden && !document.querySelector('.otvorena')) prikazi(true); }, 20000);
 prikazi();
 </script>
 </body>
