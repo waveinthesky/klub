@@ -21,6 +21,7 @@
   .prav { margin-left: auto; height: 38px; display: inline-flex; align-items: center; gap: 5px; padding: 0 13px; border-radius: 999px; border: 1px solid var(--l); background: #fff; color: var(--z2); font-size: 14px; font-weight: 800; text-decoration: none; white-space: nowrap; }
   .prav + .osv { margin-left: 8px; }
   @media (max-width: 420px) { .traka { gap: 7px; padding-left: 12px; padding-right: 12px; } .traka img { height: 25px; } .pill { padding: 3px 7px; letter-spacing: .1em; } .prav { padding: 0 10px; font-size: 13px; height: 36px; } .osv { width: 36px; height: 36px; flex: none; } }
+  @media (max-width: 350px) { .pill { display: none; } }
   .osv.vrti { animation: vrti .8s linear infinite; }
   @keyframes vrti { to { transform: rotate(360deg); } }
   main { max-width: 520px; margin: 0 auto; padding: 16px 14px 34px; padding-bottom: max(34px, env(safe-area-inset-bottom)); }
@@ -97,6 +98,32 @@
   .novi-hero img { width: 74px; }
   .novi-hero h1 { font-size: 24px; margin: 10px 0 6px; letter-spacing: -.01em; }
   .novi-hero p { color: var(--s); margin: 0; font-size: 15px; line-height: 1.45; }
+  /* za više akcija: Facebook i Instagram */
+  .prati { margin-top: 14px; background: #fff; border: 1px solid var(--l); border-radius: 22px; padding: 15px 16px 16px; box-shadow: 0 10px 24px -20px rgba(16,40,20,.6); text-align: left; }
+  .prati b { display: block; font-size: 17.5px; font-weight: 800; letter-spacing: -.01em; } .prati p { margin: 3px 0 12px; color: var(--s); font-size: 13.5px; line-height: 1.4; }
+  .mreze { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+  .mreze a { display: flex; align-items: center; justify-content: center; gap: 8px; height: 48px; border-radius: 15px; color: #fff; text-decoration: none; font-size: 15.5px; font-weight: 800; } .mreze a:active { transform: scale(.98); }
+  .mreze svg { width: 21px; height: 21px; flex: none; } .mreze .fb { background: #1465d8; } .mreze .ig { background: linear-gradient(45deg, #c4560b 0%, #d62e4c 38%, #bb2a86 70%, #7d35c0 100%); }
+  /* obavještenja */
+  .obv { position: relative; display: flex; gap: 12px; background: #fff8e4; border: 1px solid #f3dc9d; border-radius: 20px; padding: 14px 15px; margin: 0 0 12px; text-align: left; }
+  .obv .oi { width: 46px; height: 46px; border-radius: 15px; background: #ffe7a6; display: grid; place-items: center; font-size: 25px; flex: none; }
+  .obv .ot { flex: 1; min-width: 0; font-size: 14.5px; line-height: 1.42; overflow-wrap: anywhere; } .obv .ot b { display: block; font-size: 16.5px; line-height: 1.25; margin-bottom: 2px; } .obv .ot small { display: block; color: #7a5a10; font-weight: 700; font-size: 12.5px; margin-top: 5px; }
+  .novo { display: inline-block; background: var(--c); color: #fff; font-size: 10.5px; font-weight: 900; letter-spacing: .06em; border-radius: 999px; padding: 2px 7px; margin-left: 6px; vertical-align: 2px; }
+  #prozor { position: fixed; inset: 0; z-index: 40; background: rgba(15,25,18,.55); display: none; align-items: flex-end; justify-content: center; } #prozor.otvorena { display: flex; animation: uvod .2s ease; }
+  #prozor .list { width: 100%; max-width: 520px; max-height: 88vh; overflow: auto; background: #fff; border-radius: 28px 28px 0 0; padding: 26px 22px; padding-bottom: max(24px, env(safe-area-inset-bottom)); text-align: center; }
+  #prozor .oi { width: 78px; height: 78px; border-radius: 26px; background: #ffe7a6; display: grid; place-items: center; font-size: 42px; margin: 0 auto 12px; } #prozor h2 { font-size: 23px; line-height: 1.2; margin: 0 0 8px; letter-spacing: -.01em; overflow-wrap: anywhere; } #prozor p { font-size: 16px; line-height: 1.5; margin: 0 0 8px; overflow-wrap: anywhere; } #prozor .kad { color: #7a5a10; font-weight: 700; font-size: 14px; }
+  #prozor .uredu { width: 100%; margin: 14px 0 16px; border: 0; border-radius: 16px; padding: 15px; font: inherit; font-size: 17px; font-weight: 800; background: var(--z2); color: #fff; cursor: pointer; } #prozor .jos { color: var(--s); font-size: 13.5px; margin-bottom: 9px; }
+  /* e-bon artikli */
+  .eb-gl { border-radius: 22px 22px 0 0; background: linear-gradient(135deg, var(--z) 0%, var(--z2) 100%); color: #fff; padding: 16px 18px 15px; } .eb-gl h2 { margin: 0; font-size: 21px; font-weight: 900; letter-spacing: -.01em; } .eb-gl p span { display: inline-block; background: rgba(0,0,0,.16); border-radius: 999px; padding: 3px 11px; margin: 3px 6px 1px 0; font-size: 13.5px; font-weight: 800; white-space: nowrap; } .eb-gl p { margin: 5px 0 0; font-size: 14px; line-height: 1.4; }
+  .eb-ok { background: #fff; border: 1px solid var(--l); border-top: 0; border-radius: 0 0 22px 22px; padding: 12px; box-shadow: 0 16px 30px -26px rgba(16,40,20,.8); }
+  .eb-tr { width: 100%; height: 44px; border: 1px solid #cfd9cf; border-radius: 14px; background: #f8faf7; padding: 0 14px; font: inherit; font-size: 16px; color: var(--t); -webkit-appearance: none; appearance: none; } .eb-tr:focus { outline: 2px solid var(--z); outline-offset: 0; background: #fff; }
+  .eb-kat { display: flex; gap: 7px; overflow-x: auto; margin: 10px -12px 11px; padding: 0 12px 2px; scrollbar-width: none; } .eb-kat::-webkit-scrollbar { display: none; }
+  .eb-kat button { flex: none; height: 38px; border-radius: 999px; border: 1px solid var(--l); background: #fff; color: var(--t); font: inherit; font-size: 14px; font-weight: 700; padding: 0 13px; cursor: pointer; } .eb-kat button.on { background: var(--z2); border-color: var(--z2); color: #fff; }
+  .eb-mr { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+  .eb-a { display: flex; flex-direction: column; min-width: 0; border-radius: 18px; background: #f8faf7; border: 1px solid var(--l); padding: 10px 11px 11px; } .eb-a .g { display: flex; justify-content: space-between; align-items: flex-start; } .eb-a .ik { width: 46px; height: 46px; border-radius: 15px; display: grid; place-items: center; font-size: 26px; background: #fff; border: 1px solid var(--l); }
+  .eb-a .pc { background: var(--c); color: #fff; border-radius: 13px; padding: 5px 9px 4px; font-size: 18px; font-weight: 900; line-height: 1; text-align: center; } .eb-a .pc small { display: block; font-size: 10px; font-weight: 800; margin-top: 2px; }
+  .eb-a .nz { font-size: 14.5px; font-weight: 700; line-height: 1.27; margin: 9px 0 8px; overflow-wrap: anywhere; } .eb-a .cj { margin-top: auto; font-size: 17px; font-weight: 900; } .eb-a .cj small { font-size: 12px; font-weight: 600; color: var(--s); margin-right: 3px; }
+  .eb-ok .dugme2 { margin-top: 11px; background: var(--zs); border-color: #cbe6d1; } .eb-nema { text-align: center; color: var(--s); padding: 18px 0; font-size: 14.5px; }
   .prednosti { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 16px; }
   .prednosti div { background: var(--p); border-radius: 14px; padding: 10px 6px; font-size: 12.5px; font-weight: 700; color: #374151; }
   .prednosti div span { display: block; font-size: 22px; margin-bottom: 3px; }
@@ -107,6 +134,7 @@
 <div class="jezik" role="group" aria-label="Jezik / Gjuha"><button data-j="me" aria-pressed="true"><img class="zme" src="zastava-me.png" alt="">Montenegro</button><button data-j="sq" aria-pressed="false"><img class="zal" src="zastava-al.png" alt="">Shqip</button></div>
 <main id="app"><div class="skelet"></div></main>
 <div id="kartica" role="dialog" aria-modal="true"></div>
+<div id="prozor" role="dialog" aria-modal="true" aria-labelledby="prozorN"></div>
 <script>
 'use strict';
 const $ = s => document.querySelector(s);
@@ -140,6 +168,9 @@ const T = {
     cijeli: v => '💡 cijeli e-bon uz račun od ' + v, pokazi: '💳 Pokaži karticu na kasi',
     istorija: 'Istorija', zaradio: 'Zaradio e-bon', iskoristio: 'Iskoristio e-bon', popust: 'popust na računu',
     propalo: v => `⌛ propalo ${v}: nije iskorišteno na vrijeme`, istekao: 'E-bon istekao', istekaoD: 'nije iskorišten na vrijeme',
+    artS: n => 'Artikala sa e-bonom: ' + n, artO: 'Platiš punu cijenu, a crveni procenat ti se vrati kao e-bon.', trazi: '🔍 Traži artikal', prSve: n => `Prikaži sve artikle (${n})`, prManje: 'Prikaži manje', nemaA: 'Nema takvog artikla na e-bon listi.',
+    kat: { sve: 'Sve', hrana: '🥖 Hrana', slatko: '🍫 Slatkiši', pice: '☕ Pića', kuca: '🧽 Za kuću', njega: '🧴 Njega', bebe: '👶 Bebe', ostalo: '🛒 Ostalo' },
+    prati: 'Za više akcija prati nas', pratiO: 'Ovdje su e-bonovi. Ostale akcije i popuste objavljujemo na Facebooku i Instagramu.', novo: 'NOVO', uredu: 'U redu', jos: 'Za više akcija prati nas:',
     azur: (d, s) => `Ažurirano ${d} u ${s}`, pojavi: 'e-bon se pojavi par minuta poslije kupovine.', samoTvoj: '🔒 Ovaj link je samo tvoj: ne dijeli ga.'
   },
   sq: {
@@ -165,6 +196,9 @@ const T = {
     cijeli: v => '💡 gjithë e-boni me faturë prej ' + v, pokazi: '💳 Trego kartën në arkë',
     istorija: 'Historia', zaradio: 'Fitove e-bon', iskoristio: 'Përdore e-bonin', popust: 'zbritje në faturë',
     propalo: v => `⌛ skadoi ${v}: nuk u përdor në kohë`, istekao: 'E-boni skadoi', istekaoD: 'nuk u përdor në kohë',
+    artS: n => 'Artikuj me e-bon: ' + n, artO: 'Paguan çmimin e plotë, dhe përqindja e kuqe të kthehet si e-bon.', trazi: '🔍 Kërko artikull', prSve: n => `Trego të gjithë artikujt (${n})`, prManje: 'Trego më pak', nemaA: 'Nuk ka artikull të tillë në listën e e-bonit.',
+    kat: { sve: 'Të gjitha', hrana: '🥖 Ushqim', slatko: '🍫 Ëmbëlsira', pice: '☕ Pije', kuca: '🧽 Për shtëpi', njega: '🧴 Kujdesi', bebe: '👶 Bebe', ostalo: '🛒 Të tjera' },
+    prati: 'Për më shumë oferta na ndiq', pratiO: 'Këtu janë e-bonet. Ofertat dhe zbritjet e tjera i publikojmë në Facebook dhe Instagram.', novo: 'E RE', uredu: 'Në rregull', jos: 'Për më shumë oferta na ndiq:',
     azur: (d, s) => `Përditësuar më ${d} në ${s}`, pojavi: 'e-boni shfaqet disa minuta pas blerjes.', samoTvoj: '🔒 Kjo lidhje është vetëm e jotja: mos e ndaj me të tjerë.'
   }
 };
@@ -222,13 +256,59 @@ async function procitajClana(kod) {
 async function procitajSedmicu() {
   try { const r = await svjeze('sedmica.json'); return r.ok ? await r.json() : null; } catch (_) { return null; }
 }
+// ---------- Facebook i Instagram ----------
+const FB = 'https://www.facebook.com/share/191UBAtmvn/', IG = 'https://www.instagram.com/balkanmarketgusinje';
+const mreze = () => `<div class="mreze"><a class="fb" href="${FB}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.6 22v-8.2h2.8l.5-3.3h-3.3V8.4c0-1 .4-1.7 1.8-1.7H17V3.8c-.4-.1-1.4-.2-2.4-.2-2.6 0-4.2 1.5-4.2 4.3v2.6H7.500v3.3h2.900V22z"/></svg>Facebook</a><a class="ig" href="${IG}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.200" cy="6.800" r=".9" fill="currentColor"/></svg>Instagram</a></div>`;
+const pratiHtml = () => `<div class="prati"><b>${t('prati')}</b><p>${t('pratiO')}</p>${mreze()}</div>`;
+// ---------- Obavještenja (pišu se u programu: Klub → Obavještenja) ----------
+// Iskoči samo jednom kad član otvori aplikaciju, a dok važi stoji kao kartica na vrhu.
+const obvSad = S => { const d = danas(); return ((S && S.obavjestenja) || []).filter(o => o && o.id && o.n && o.od <= d && o.do >= d).slice(0, 2); };
+const obvVid = () => { try { return JSON.parse(localStorage.getItem('mpk_obv') || '[]'); } catch (_) { return []; } };
+const obvN = o => J === 'sq' && o.nq ? o.nq : o.n, obvT = o => J === 'sq' && o.tq ? o.tq : o.t || '', obvKad = o => o.od === o.do ? dat(o.do) : dat(o.od) + ' – ' + dat(o.do), red2 = x => esc(x).replace(/\r?\n/g, '<br>');
+function obvHtml(S) { const v = obvVid(); return obvSad(S).map(o => `<div class="obv"><div class="oi" aria-hidden="true">${esc(o.ik || '📢')}</div><div class="ot"><b>${esc(obvN(o))}${v.includes(o.id) ? '' : `<span class="novo">${t('novo')}</span>`}</b>${red2(obvT(o))}<small>📅 ${obvKad(o)}</small></div></div>`).join(''); }
+function obvIskoci(S) {
+  const p = $('#prozor'); if (p.classList.contains('otvorena') || $('#kartica').classList.contains('otvorena')) return;
+  const o = obvSad(S).find(x => !obvVid().includes(x.id)); if (!o) return;
+  p.innerHTML = `<div class="list"><div class="oi" aria-hidden="true">${esc(o.ik || '📢')}</div><h2 id="prozorN">${esc(obvN(o))}</h2><p>${red2(obvT(o))}</p><p class="kad">📅 ${obvKad(o)}</p><button class="uredu" id="prozorOk">${t('uredu')}</button><div class="jos">${t('jos')}</div>${mreze()}</div>`;
+  const zatvori = () => { try { localStorage.setItem('mpk_obv', JSON.stringify([...obvVid(), o.id].slice(-50))); } catch (_) { } p.classList.remove('otvorena'); document.querySelectorAll('.novo').forEach(x => x.remove()); };
+  p.classList.add('otvorena'); $('#prozorOk').onclick = zatvori; p.onclick = e => { if (e.target === p) zatvori(); };
+}
+// ---------- E-bon artikli: slika po vrsti, grupe, traženje ----------
+const bezK = x => String(x || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'dj');
+const VRSTE = [
+  [/tamnjenj|sunc.*(mlij|krem)/, '🧴', 'njega'], [/pampers|pelene|bebi|baby|violeta dc|huggies|humana|hipp/, '👶', 'bebe'], [/tena |naturel|ulosc|always|malizia|arel|farba|sampon|\bgel\b|dezodor|parfem|pasta za zube|colgate|sapun|krema za|nivea|losion|brijac|gillette/, '🧴', 'njega'],
+  [/toalet|ubrus|marami|papirn/, '🧻', 'kuca'], [/folij|papir za pec/, '🍽️', 'kuca'], [/smece|kese\b/, '🗑️', 'kuca'], [/sundjer|krpa|metla/, '🧽', 'kuca'], [/finish|saponij|fairy|det[er]*dz|omeksiv|ariel|persil|domestos|cif\b|stakl/, '🧼', 'kuca'], [/baterij/, '🔋', 'kuca'], [/upaljac|sibic|potpaljiv/, '🔥', 'kuca'], [/sijalic/, '💡', 'kuca'], [/plastik|casa|tanjir/, '🍽️', 'kuca'],
+  [/whisk|smirnoff|vodk|votk|rakij|vinjak|liker|\bgin\b|\brum\b|jager/, '🥃', 'pice'], [/\bpiv[oa]\b|beer/, '🍺', 'pice'], [/\bvin[oa]\b/, '🍷', 'pice'], [/kafa|caffe|coffee|nescafe|kapucin|espresso/, '☕', 'pice'], [/\bcaj\b/, '🍵', 'pice'], [/\bsok\b|cola|fanta|sprite|schwep|\bvod[ae]\b|juice|nektar|energ/, '🥤', 'pice'],
+  [/paprik|ajvar/, '🌶️', 'hrana'], [/jaj[ae]\b/, '🥚', 'hrana'], [/choco|cokol|toblerone|\bmars\b|milka|snickers|twix|kinder/, '🍫', 'slatko'], [/bombon|guma|zvak|lizal/, '🍬', 'slatko'], [/keks|vafl|plazma|napolit|rolat|biskvit/, '🍪', 'slatko'], [/sladoled/, '🍦', 'slatko'], [/\bmed\b/, '🍯', 'hrana'], [/dzem|marmelad/, '🍓', 'hrana'], [/cips|chips|smoki|kikiriki|stapic/, '🥨', 'slatko'],
+  [/mlijek|mlek|kravic|meggle|jogurt|kefir|pavlak|kajmak/, '🥛', 'hrana'], [/\bsir\b|sirni|feta|trapist|gauda/, '🧀', 'hrana'], [/maslac|margarin|puter/, '🧈', 'hrana'], [/pilec|pile\b|piletin/, '🍗', 'hrana'], [/ribl|\brib|tuna|sardin|pangas|oslic/, '🐟', 'hrana'], [/meso|kobas|virsl|sunk|salam|pastet|cevap|pljesk|slanin|prsut/, '🥩', 'hrana'], [/hljeb|pecivo|toast|tost/, '🍞', 'hrana'], [/brasn|secer|\bso\b|kvasac/, '🥣', 'hrana'], [/piri?nac|riza/, '🍚', 'hrana'], [/spaget|makaron|tjesten|testen/, '🍝', 'hrana'], [/ulje/, '🌻', 'hrana'], [/sos\b|kecap|majonez|senf/, '🥫', 'hrana'], [/supa|juha/, '🍲', 'hrana'], [/pizza|pica\b/, '🍕', 'hrana'], [/jabuk|banan|narandz|limun|voc/, '🍎', 'hrana'], [/krompir|luk\b|paradajz|kupus|povrc|grasak|pasulj/, '🥕', 'hrana']];
+const vrsta = n => { const x = bezK(n), v = VRSTE.find(r => r[0].test(x)); return v ? { ik: v[1], k: v[2] } : { ik: '🛒', k: 'ostalo' }; };
+// nazivi iz kase su VELIKIM slovima: ovdje se samo ljepše napišu, riječi ostaju iste
+const MJERE = /^(\d+[.,]?\d*)?(g|gr|kg|l|ml|cl|kom|m|cm|w)$/i;
+const ljepse = n => String(n || '').replace(/\s+/g, ' ').replace(/\s+\.\s*/g, '. ').trim().split(' ').map((w, i, L) => { const mj = MJERE.test(w) && (/^\d/.test(w) || /\d$/.test(L[i - 1] || '')); return /[a-zčćšžđ]/.test(w) && !mj ? w : mj ? w.toLowerCase().replace(/l$/, 'L') : i && /^(ZA|SA|U|I|NA|OD|AND)$/.test(w) ? w.toLowerCase() : /^(XL|XXL|D2|AA|AAA|PVC|UHT|[A-Z])$/.test(w) ? w : w.toLowerCase().replace(/(^|[^\p{L}\d])(\p{L})/gu, (_, a, b) => a + b.toUpperCase()); }).join(' ');
+const FIL = { q: '', k: 'sve', sve: false }, PRVIH = 8; let SAD = [];
+function listaHtml() {
+  const q = bezK(FIL.q.trim()), L = SAD.filter(a => (FIL.k === 'sve' || a.k === FIL.k) && (!q || bezK(a.n).includes(q))), cijela = FIL.sve || q || FIL.k !== 'sve' || L.length <= PRVIH + 2, V = cijela ? L : L.slice(0, PRVIH);
+  if (!L.length) return `<div class="eb-nema">${t('nemaA')}</div>`;
+  return `<div class="eb-mr">${V.map(a => `<div class="eb-a"><div class="g"><div class="ik" aria-hidden="true">${a.ik}</div><div class="pc">${a.pct}%<small>e-bon</small></div></div><div class="nz">${esc(ljepse(a.n))}</div><div class="cj"><small>${t('cijena')}</small>${eur(a.cijena)}</div></div>`).join('')}</div>${V.length < L.length ? `<button class="dugme2" data-ebsve="1">${t('prSve', L.length)}</button>` : FIL.sve && !q && FIL.k === 'sve' ? `<button class="dugme2" data-ebsve="0">${t('prManje')}</button>` : ''}`;
+}
+function katHtml() { const im = Object.keys(T.me.kat).filter(k => k === 'sve' || SAD.some(a => a.k === k)); if (!im.includes(FIL.k)) FIL.k = 'sve'; return im.length > 2 ? im.map(k => `<button data-ebk="${k}" class="${FIL.k === k ? 'on' : ''}" aria-pressed="${FIL.k === k}">${t('kat')[k]}</button>`).join('') : ''; }
+function popuni() { const l = $('#ebLista'); if (!l) return; const k = $('#ebKat'); if (k) k.innerHTML = katHtml(); l.innerHTML = listaHtml(); const i = $('#ebTrazi'); if (i && i.value !== FIL.q) i.value = FIL.q; }
+document.addEventListener('click', e => {
+  const k = e.target.closest('[data-ebk]'), s = e.target.closest('[data-ebsve]'); if (!k && !s) return;
+  if (k) { FIL.k = k.dataset.ebk; const x = $('#ebKat').scrollLeft; popuni(); $('#ebKat').scrollLeft = x; }
+  else { FIL.sve = s.dataset.ebsve === '1'; popuni(); if (!FIL.sve) $('#ebGl').scrollIntoView({ block: 'center' }); }
+});
+document.addEventListener('input', e => { if (e.target.id === 'ebTrazi') { FIL.q = e.target.value; $('#ebLista').innerHTML = listaHtml(); } });
+// stavi na ekran samo ako se nešto promijenilo (tiho osvježavanje ne prekida kucanje)
+function stavi(h, tiho, S) { if (tiho && h === window.zadnjiPrikaz) return false; window.zadnjiPrikaz = h; $('#app').innerHTML = h; popuni(); obvIskoci(S); return true; }
 function bonoviHtml(S) {
   const d = danas(), L = (S && S.sedmice) || [], sad = L.filter(s => s.od <= d && s.do >= d), slj = L.filter(s => s.od > d).sort((a, b) => a.od < b.od ? -1 : 1);
   // pokazuje se samo procenat e-bona, ne iznos u eurima po komadu
   const sort = A => A.slice().sort((a, b) => b.pct - a.pct || String(a.n).localeCompare(String(b.n)));
   const red = a => `<div class="bon"><div class="pct">${a.pct}%</div><div class="n">${esc(a.n)}<small>${t('cijena')} ${eur(a.cijena)}</small></div></div>`;
   let h = '';
-  if (sad.length) sad.forEach(s => { h += `<div class="sekcija"><div class="sek-nasl"><h2><span class="uzivo"></span>${t('ebSed')}</h2><span>${t('doD', dat(s.do))}</span></div><div class="bonovi">${sort(s.artikli).map(red).join('')}</div></div>`; });
+  SAD = []; sad.forEach(s => s.artikli.forEach(a => { if (!SAD.some(x => x.n === a.n)) SAD.push(Object.assign({}, a, vrsta(a.n))); })); SAD = sort(SAD);
+  if (sad.length) h += `<div class="sekcija" data-x="${esc(JSON.stringify(SAD))}"><div class="eb-gl" id="ebGl"><h2>🎁 ${t('ebSed')}</h2><p><span>${t('artS', SAD.length)}</span><span>📅 ${t('doD', dat(sad.map(s => s.do).sort()[0]))}</span></p><p>${t('artO')}</p></div><div class="eb-ok">${SAD.length > PRVIH ? `<input class="eb-tr" id="ebTrazi" type="search" placeholder="${t('trazi')}" aria-label="${t('trazi')}" autocomplete="off">` : ''}<div class="eb-kat" id="ebKat"></div><div id="ebLista"></div></div></div>`;
   else h += `<div class="sekcija"><div class="sek-nasl"><h2>🎁 ${t('ebSed')}</h2></div><div class="prazno"><div class="ik">🎁</div>${t('uskoro')}</div></div>`;
   slj.slice(0, 1).forEach(s => { h += `<div class="sekcija"><div class="sek-nasl"><h2>⏳ ${t('od', dat(s.od))}</h2><span>${t('sljSed')}</span></div><div class="bonovi slj">${sort(s.artikli).map(red).join('')}</div></div>`; });
   return h;
@@ -255,23 +335,23 @@ async function prikazi(tiho) {
   const app = $('#app'), osv = $('#osv'); if (!tiho) osv.classList.add('vrti');
   try {
     const kod = uzmiKod(), pC = kod && window.crypto && crypto.subtle ? procitajClana(kod).then(c => ({ c }), e => ({ e })) : null, S = await procitajSedmicu(), P = S && S.pravila;
-    if (!window.crypto || !crypto.subtle) { app.innerHTML = `<div class="greska">${t('preglednik')}</div>` + bonoviHtml(S); return; }
+    if (!window.crypto || !crypto.subtle) { stavi(obvHtml(S) + `<div class="greska">${t('preglednik')}</div>` + pratiHtml() + bonoviHtml(S), tiho, S); return; }
     if (!kod) {
-      app.innerHTML = `<div class="novi-hero"><img src="korpa.png" alt=""><h1>Market Pro Klub</h1><p>${t('noviP')}</p>
+      stavi(obvHtml(S) + `<div class="novi-hero"><img src="korpa.png" alt=""><h1>Market Pro Klub</h1><p>${t('noviP')}</p>
         <div class="prednosti"><div><span>🎁</span>${t('pr1')}</div><div><span>📱</span>${t('pr2')}</div><div><span>💸</span>${t('pr3')}</div></div>
-        <p style="margin-top:14px;font-size:14px">${t('uclani')}</p></div>` + bonoviHtml(S) + kakoRadi(P);
+        <p style="margin-top:14px;font-size:14px">${t('uclani')}</p></div>` + pratiHtml() + bonoviHtml(S) + kakoRadi(P), tiho, S);
       return;
     }
     let C;
-    try { const x = await pC; if (x.e) throw x.e; C = x.c; } catch (e) { app.innerHTML = `<div class="greska">${t('neMogu', esc(e.message))}</div><button class="dugme2" onclick="prikazi()">${t('ponovo')}</button>` + bonoviHtml(S); return; }
-    if (!C) { app.innerHTML = `<div class="greska">${t('nevazeci')}</div>` + bonoviHtml(S) + kakoRadi(P); return; }
+    try { const x = await pC; if (x.e) throw x.e; C = x.c; } catch (e) { stavi(`<div class="greska">${t('neMogu', esc(e.message))}</div><button class="dugme2" onclick="prikazi()">${t('ponovo')}</button>` + pratiHtml() + bonoviHtml(S), tiho, S); return; }
+    if (!C) { stavi(`<div class="greska">${t('nevazeci')}</div>` + pratiHtml() + bonoviHtml(S) + kakoRadi(P), tiho, S); return; }
     CLAN = C;
     const d = danas(), lots = C.lots || [];
     const vazi = lots.filter(l => l.ost > 0.004 && l.od <= d && l.do >= d), ceka = lots.filter(l => l.ost > 0.004 && l.od > d);
     const stanje = vazi.reduce((s, l) => s + l.ost, 0), cekaS = ceka.reduce((s, l) => s + l.ost, 0);
     const propali = lots.filter(l => l.ost > 0.004 && l.do < d), propaloS = propali.reduce((s, l) => s + l.ost, 0);
     const istice = vazi.map(l => l.do).sort()[0], ostalo = istice ? dana(d, istice) : null;
-    let h = `<div class="pozdrav">${t('zdravo')}${C.ime ? ', ' + esc(C.ime) : ''} 👋</div><div class="podpozdrav">${t('clanKluba')} · ${esc(C.kod)}</div>`;
+    let h = obvHtml(S) + `<div class="pozdrav">${t('zdravo')}${C.ime ? ', ' + esc(C.ime) : ''} 👋</div><div class="podpozdrav">${t('clanKluba')} · ${esc(C.kod)}</div>`;
     h += `<div class="hero ${stanje > 0 ? '' : 'nula'}"><div class="lbl">${stanje > 0 ? t('tvojSlj') : t('tvoj')}</div><div class="iznos">${eur(stanje)}</div>`;
     h += `<div class="vazi">${stanje > 0 ? `${t('vaziDo', dat(istice))}${vazi.length > 1 ? t('najstariji') : ''}` : t('kupiIspod')}</div>`;
     const cip = [];
@@ -281,13 +361,12 @@ async function prikazi(tiho) {
     const pp = ebPct(P); if (stanje > 0 && pp < 100) cip.push(`<span class="cip">${t('cijeli', eur(Math.ceil(stanje * 100 / pp * 100 - 1e-6) / 100))}</span>`);   // e-bonom najviše pp % računa
     if (cip.length) h += `<div class="cipovi">${cip.join('')}</div>`;
     h += `<button class="karticaBtn" id="pokaziKarticu">${t('pokazi')}</button></div>`;
-    h += bonoviHtml(S);
+    h += pratiHtml() + bonoviHtml(S);
     const ist = [...(C.pov || []).map(x => ({ dan: x.dan, v: x.v, t: t('zaradio'), d: x.st && x.st.length ? x.st.map(a => a[0]).join(', ') : '' })), ...(C.isk || []).map(x => ({ dan: x.dan, v: -x.v, t: t('iskoristio'), d: t('popust') })), ...propali.map(l => ({ dan: l.do, v: -l.ost, t: t('istekao'), d: t('istekaoD'), p: 1 }))].sort((a, b) => a.dan < b.dan ? 1 : -1).slice(0, 12);
     if (ist.length) h += `<div class="sekcija"><div class="sek-nasl"><h2>${t('istorija')}</h2></div><div class="karta">${ist.map(x => `<div class="ist ${x.p ? 'prop' : ''}"><div class="ik ${x.v > 0 ? '' : 'm'}">${x.p ? '⌛' : x.v > 0 ? '🎁' : '🛒'}</div><div class="tx">${esc(x.t)} <small>${dat(x.dan)}${x.d ? ' · ' + esc(x.d) : ''}</small></div><div class="${x.p ? 'prop-v' : x.v > 0 ? 'plus' : 'minus'}">${x.v > 0 ? '+' : '−'}${eur(Math.abs(x.v))}</div></div>`).join('')}</div></div>`;
     h += kakoRadi(P);
     h += `<footer>${C.az ? esc(t('azur', C.az.slice(8, 10) + '.' + C.az.slice(5, 7) + '.', C.az.slice(11, 16))) + ' · ' : ''}${t('pojavi')}<br>${t('samoTvoj')}<br>Market Pro 1 · Market Pro 2</footer>`;
-    if (tiho && h === window.zadnjiPrikaz) return;
-    window.zadnjiPrikaz = h; app.innerHTML = h;
+    if (!stavi(h, tiho, S)) return;
     $('#pokaziKarticu').onclick = () => otvoriKarticu(C);
   } finally { osv.classList.remove('vrti'); }
 }
